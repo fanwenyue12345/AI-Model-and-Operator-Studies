@@ -2,6 +2,9 @@
 
 > **本篇学习目标：** 理解张量 shape、元素总数、逻辑顺序、stride，以及 view 与 reshape 的存储行为差异。
 
+
+![Reshape 与 View示意图](../assets/reshape-view.svg)
+
 ---
 
 ## 1. 张量形状与元素总数
