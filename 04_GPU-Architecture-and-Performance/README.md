@@ -1,31 +1,36 @@
 # GPU Architecture & Performance
 
-本专题解释 GPU 为什么能够并行执行，以及硬件资源、调度机制和指令行为怎样影响 Kernel 性能。重点不是罗列指标，而是建立从硬件机制到性能现象的因果理解。
+本目录是算子开发主线的**硬件参考区**，不是独立课程。编写 Kernel、分析 Layout 或排查性能时，遇到硬件执行问题再查阅这里。
 
-## 内容范围
+## 主要内容
 
-1. **执行结构**：GPU、GPC、SM、CTA/Block、Warp、Thread，以及 Grid 到 SM 的调度关系。
-2. **存储层级**：Register、Shared Memory、L1/L2 Cache、HBM/Global Memory。
-3. **并行度与资源**：Occupancy、寄存器压力、Shared Memory 占用、Waves Per SM、Tail Effect。
-4. **指令执行**：Warp Scheduler、Eligible Warps、Latency Hiding、指令数量和依赖链。
-5. **性能阻塞**：Warp Stall、Memory Throttle、Math Pipe Throttle、Bank Conflict。
-6. **分析工具**：Nsight Compute、Nsight Systems，以及如何从指标追到源头。
+- GPU、GPC、SM、CTA/Block、Warp、Thread 与 Grid 调度。
+- Register、Shared Memory、L1/L2 Cache、HBM/Global Memory。
+- Occupancy、寄存器压力、Shared Memory 占用、Waves Per SM、Tail Effect。
+- Warp Scheduler、Eligible Warps、Latency Hiding、指令依赖。
+- Warp Stall、Memory Throttle、Math Pipe Throttle、Bank Conflict。
+- Nsight Compute / Nsight Systems 的指标与分析方法。
 
-## 计划文档
+## 与算子开发主线的关系
+
+- 写 Triton Kernel 时：理解 Tile、Warp、CTA 怎样映射到硬件。
+- 调整 Block、Warp 数量和 Layout 时：分析寄存器、共享内存和 Occupancy。
+- Kernel 运行偏慢时：从时间线、指令、访存和 Stall 指标寻找证据。
+- 研究 TMA 或 Pipeline 时：理解数据搬运路径和硬件资源。
+
+## 当前已讨论的内容
+
+已初步讨论 CTA、Warp、SM、Waves Per SM、Tail Effect、Warp Scheduler、Executed Warp-Level Instructions、Warp Cycles Per Instruction 和 Stall Math Pipe Throttle。后续需要结合 GPU 型号及 Nsight Compute 官方指标定义进一步核实。
+
+## 后续逐步补充
 
 - GPU 执行层级与 CTA 调度
 - GPU 内存层级与数据搬运
 - Occupancy、Waves Per SM 与 Tail Effect
 - Warp Scheduler 与 Latency Hiding
-- Warp Stall 和指令统计的正确解读
+- Warp Stall 和指令统计
 - Nsight Compute 性能分析流程
 
-## 记录原则
+指标名称和计数口径可能随架构及工具版本变化。不能仅凭单个指标高低就断言根因。
 
-指标名称和计数口径可能随 GPU 架构及 Nsight Compute 版本变化。记录具体指标时应附官方定义、硬件型号和工具版本；不能仅凭单个指标高低就断言根因。
-
-## 关联专题
-
-- [Triton 算子工程](../03_Triton-Operator-Engineering/README.md)
-- [FlashMLA 与 Attention Kernels](../05_FlashMLA-and-Attention-Kernels/README.md)
-- [Benchmark 与实验](../07_Benchmark-and-Experiments/README.md)
+**关联：** [Triton 算子开发](../03_Triton-Operator-Engineering/README.md) · [FlashMLA 案例](../05_FlashMLA-and-Attention-Kernels/README.md) · [Benchmark](../07_Benchmark-and-Experiments/README.md)
