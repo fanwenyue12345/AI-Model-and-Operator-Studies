@@ -36,15 +36,39 @@ $$p_i=\frac{e^{x_i-m}}{\sum_j e^{x_j-m}}$$
 
 ## 3. 手算实例
 
-取 x=[2,1,0]，最大值 m=2：
+输入分数行向量：
 
-$$x-m=[0,-1,-2]$$
+$$
+x=
+\begin{bmatrix}
+2&1&0
+\end{bmatrix}
+$$
 
-$$e^{x-m}\approx[1,0.3679,0.1353]$$
+最大值 m=2：
+
+$$
+x-m=
+\begin{bmatrix}
+0&-1&-2
+\end{bmatrix}
+$$
+
+$$
+e^{x-m}\approx
+\begin{bmatrix}
+1&0.3679&0.1353
+\end{bmatrix}
+$$
 
 指数和约为 1.5032，因此：
 
-$$p\approx[0.6652,0.2447,0.0900]$$
+$$
+p\approx
+\begin{bmatrix}
+0.6652&0.2447&0.0900
+\end{bmatrix}
+$$
 
 三项之和约等于 1。
 
