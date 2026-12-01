@@ -23,7 +23,7 @@ v_t^T
 
 当前输出：
 
-$$o_t=\operatorname{Softmax}\left(\frac{q_tK_{1:t}^T}{\sqrt{d_k}}\right)V_{1:t}$$
+$$o_t=\mathrm{Softmax}\left(\frac{q_tK_{1:t}^T}{\sqrt{d_k}}\right)V_{1:t}$$
 
 缓存保存 K₁:ₜ 和 V₁:ₜ。
 
