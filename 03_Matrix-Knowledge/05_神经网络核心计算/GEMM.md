@@ -35,9 +35,15 @@ $$C=\alpha AB+\beta C$$
 ## 3. 手算实例
 
 $$
-A=\begin{bmatrix}1&2\\3&4\end{bmatrix},
+A=\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix},
 \qquad
-B=\begin{bmatrix}5&6\\7&8\end{bmatrix}
+B=\begin{bmatrix}
+5&6\\
+7&8
+\end{bmatrix}
 $$
 
 $$C_{11}=1\times5+2\times7=19$$
@@ -50,11 +56,17 @@ $$C_{22}=3\times6+4\times8=50$$
 
 所以：
 
-$$AB=\begin{bmatrix}19&22\\43&50\end{bmatrix}$$
+$$AB=\begin{bmatrix}
+19&22\\
+43&50
+\end{bmatrix}$$
 
 若 α=2、β=0，则输出为：
 
-$$C=\begin{bmatrix}38&44\\86&100\end{bmatrix}$$
+$$C=\begin{bmatrix}
+38&44\\
+86&100
+\end{bmatrix}$$
 
 ---
 
