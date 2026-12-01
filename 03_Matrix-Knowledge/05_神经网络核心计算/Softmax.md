@@ -16,7 +16,7 @@ Softmax 把一组实数分数转换为非负且总和为 1 的权重，常用于
 
 对向量 x=(x₁,…,xₙ)：
 
-$$p_i=\operatorname{softmax}(x)_i=\frac{e^{x_i}}{\sum_{j=1}^{n}e^{x_j}}$$
+$$p_i=\mathrm{softmax}(x)_i=\frac{e^{x_i}}{\sum_{j=1}^{n}e^{x_j}}$$
 
 因此 pᵢ≥0，且：
 
@@ -24,7 +24,7 @@ $$\sum_{i=1}^{n}p_i=1$$
 
 Softmax 对整体平移不变：
 
-$$\operatorname{softmax}(x+c\mathbf 1)=\operatorname{softmax}(x)$$
+$$\mathrm{softmax}(x+c\mathbf 1)=\mathrm{softmax}(x)$$
 
 令 m=maxᵢxᵢ，可稳定地计算：
 
