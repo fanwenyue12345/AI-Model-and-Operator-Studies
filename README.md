@@ -10,6 +10,7 @@
 |---|---|---|
 | [01 — ReWY](01_ReWY/README.md) | Delta-Rule Attention 反向传播优化、伴随方法与 Kernel 实现 | 持续学习 |
 | [02 — HiLS-Attention](02_HiLS-Attention/学习记录.md) | 分层稀疏注意力、Chunk 检索、模型源码与 GPU Kernel | 学习与源码分析中 |
+| [03 — Triton 算子工程](03_Triton-Operator-Engineering/README.md) | Triton 编程模型、并行算法、运行时与算子实现 | 入门笔记与代码示例 |
 
 后续可继续加入：FLA、FlashAttention、NSA、vLLM、SGLang 等。
 
