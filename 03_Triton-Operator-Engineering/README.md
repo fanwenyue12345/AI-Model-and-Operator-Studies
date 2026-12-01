@@ -56,7 +56,7 @@ d=\sum_i x_i y_i
 - Tensor Layout、每线程元素分配、Threads Per Warp、Warps Per CTA；
 - Warp 内归约、跨 Warp 数据交换。
 
-**当前状态：** 已通过向量点积示例介绍 Tile、Grid、mask 和 `tl.sum`；Layout、线程映射、Blocked/Slice Layout 等尚待深入。这是下一阶段优先学习内容。
+**当前状态：** 已通过向量点积示例介绍 Tile、Grid、mask 和 `tl.sum`；已完成 Tile、Program、CTA、Warp、Thread、BlockedLayout、SliceLayout 和 Layout Conversion 的概念性学习。具体线程映射、PTX/SASS 和性能影响仍需实测。
 
 ## 4. 设计并行算法与跨 CTA 协作
 
