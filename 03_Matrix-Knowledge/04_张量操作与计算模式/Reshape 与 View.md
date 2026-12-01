@@ -64,11 +64,18 @@ $$\operatorname{address}(i,j)=offset+i\,s_0+j\,s_1$$
 
 ## 5. 数值例子与注意事项
 
-$$X=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$$
+$$X=\begin{bmatrix}
+1&2&3\\
+4&5&6
+\end{bmatrix}$$
 
 reshape 为：
 
-$$Y=\begin{bmatrix}1&2\\3&4\\5&6\end{bmatrix}$$
+$$Y=\begin{bmatrix}
+1&2\\
+3&4\\
+5&6
+\end{bmatrix}$$
 
 X 与 Y 元素总数都是 6。若 X 是转置或切片得到的非连续视图，reshape 可能需要复制；不能只凭 shape 判断是否发生数据搬运。
 
