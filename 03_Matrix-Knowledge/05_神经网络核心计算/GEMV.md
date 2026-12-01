@@ -16,7 +16,11 @@ GEMV 将矩阵每一行与输入向量做点积，得到输出向量的一个分
 
 设 A 为 m×n，x 为 n 维列向量：
 
-$$y=Ax,\qquad y_i=\sum_{j=1}^{n}A_{ij}x_j$$
+$$
+y=Ax,
+\qquad
+y_i=\sum_{j=1}^{n}A_{ij}x_j
+$$
 
 常见缩放累加形式：
 
@@ -28,17 +32,41 @@ $$y=\alpha Ax+\beta y$$
 
 ## 3. 手算实例
 
+**输入矩阵：**
+
 $$
-A=\begin{bmatrix}1&2\\3&4\end{bmatrix},
-\qquad
-x=\begin{bmatrix}5\\6\end{bmatrix}
+A=
+\begin{bmatrix}
+1&2\\
+3&4
+\end{bmatrix}
 $$
+
+**输入列向量：**
+
+$$
+x=
+\begin{bmatrix}
+5\\
+6
+\end{bmatrix}
+$$
+
+**逐行计算：**
 
 $$y_1=1\times5+2\times6=17$$
 
 $$y_2=3\times5+4\times6=39$$
 
-$$y=\begin{bmatrix}17\\39\end{bmatrix}$$
+**输出列向量：**
+
+$$
+y=
+\begin{bmatrix}
+17\\
+39
+\end{bmatrix}
+$$
 
 ---
 
