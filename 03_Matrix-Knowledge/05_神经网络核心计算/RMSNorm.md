@@ -28,7 +28,14 @@ $$y_i=\gamma_i\frac{x_i}{\operatorname{RMS}(x)}$$
 
 ## 3. 手算实例
 
-取 x=[3,4]：
+输入特征行向量：
+
+$$
+x=
+\begin{bmatrix}
+3&4
+\end{bmatrix}
+$$
 
 $$\frac{3^2+4^2}{2}=12.5$$
 
@@ -38,7 +45,12 @@ $$\operatorname{RMS}(x)=\sqrt{12.5}\approx3.536$$
 
 令 γ=1：
 
-$$y\approx[0.849,1.131]$$
+$$
+y\approx
+\begin{bmatrix}
+0.849&1.131
+\end{bmatrix}
+$$
 
 输出并不保证零均值，它只是按均方根缩放。
 
