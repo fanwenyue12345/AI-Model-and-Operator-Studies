@@ -34,11 +34,11 @@ $$A=\begin{bmatrix}
 
 每行求和：
 
-$$\operatorname{sum}(A,axis=1)=[6,15]$$
+$$\mathrm{sum}(A,axis=1)=[6,15]$$
 
 每列求和：
 
-$$\operatorname{sum}(A,axis=0)=[5,7,9]$$
+$$\mathrm{sum}(A,axis=0)=[5,7,9]$$
 
 若 keepdim=true，归约轴保留为长度 1 的维度，例如每行求和的输出 shape 从 (2,) 变为 (2,1)。
 
@@ -48,15 +48,15 @@ $$\operatorname{sum}(A,axis=0)=[5,7,9]$$
 
 平均值：
 
-$$\operatorname{mean}(x)=\frac1N\sum_{i=1}^{N}x_i$$
+$$\mathrm{mean}(x)=\frac1N\sum_{i=1}^{N}x_i$$
 
 最大值：
 
-$$\operatorname{max}(x)=\max_i x_i$$
+$$\mathrm{max}(x)=\max_i x_i$$
 
 平方和：
 
-$$\operatorname{sum\_sq}(x)=\sum_i x_i^2$$
+$$\mathrm{sum\_sq}(x)=\sum_i x_i^2$$
 
 求和的单位元为 0；求最大值时，空集合归约常以负无穷作为单位元。
 
