@@ -1,47 +1,40 @@
 # AI Model and Operator Studies
 
-个人 AI 模型、Attention 算法与高性能算子项目学习知识库。
+个人 AI 模型、Attention 算法与高性能算子工程知识库。
 
-本仓库按**具体项目**组织学习记录，目标是从研究背景出发，逐步理解论文、数学原理、模型架构、源码、算子实现、硬件执行和实验验证。
+本仓库记录具体模型、算子和工程实现的学习过程与技术理解。目标不是收集课件或资料，而是把学到的内容重新推导、验证并整理成开发时可以查阅的技术手册。
 
-## 项目目录
+## 知识体系
 
-| 项目 | 研究主题 | 状态 |
-|---|---|---|
-| [01 — ReWY](01_ReWY/README.md) | Delta-Rule Attention 反向传播优化、伴随方法与 Kernel 实现 | 持续学习 |
-| [02 — HiLS-Attention](02_HiLS-Attention/学习记录.md) | 分层稀疏注意力、Chunk 检索、模型源码与 GPU Kernel | 学习与源码分析中 |
-| [03 — Triton 算子工程](03_Triton-Operator-Engineering/README.md) | Triton 编程模型、并行算法、运行时与算子实现 | 入门笔记与代码示例 |
+| 编号 | 专题 | 主要内容 | 当前状态 |
+|---|---|---|---|
+| [01 — ReWY](01_ReWY/README.md) | 模型与算法研究 | Delta-Rule Attention、反向敏感度、伴随方法、源码与实现 | 持续学习 |
+| [02 — HiLS-Attention](02_HiLS-Attention/学习记录.md) | 模型与 Attention 研究 | 分层稀疏注意力、Chunk 检索、模型源码与 GPU Kernel | 学习与源码分析中 |
+| [03 — Triton Operator Engineering](03_Triton-Operator-Engineering/README.md) | 算子编程与实现 | Triton 编程模型、Tile、Layout、并行算法、Runtime | 已建立基础笔记 |
+| [04 — GPU Architecture & Performance](04_GPU-Architecture-and-Performance/README.md) | GPU 硬件与性能机制 | SM、Warp、内存层级、调度、Occupancy、Stall、NCU | 待系统整理 |
+| [05 — FlashMLA & Attention Kernels](05_FlashMLA-and-Attention-Kernels/README.md) | 高性能 Attention Kernel | MLA、KV Cache、Split-KV、Online Softmax、TMA、Warp Specialization | 待系统整理 |
+| [06 — Cross-Hardware Runtime](06_Cross-Hardware-Runtime/README.md) | 异构运行时与适配 | C++ Runtime、Backend、Driver、参数 ABI、CUDA/Ascend/MUSA 等 | 待系统整理 |
+| [07 — Benchmark & Experiments](07_Benchmark-and-Experiments/README.md) | 实验与性能验证 | 正确性、精度、Benchmark、Profiler、性能归因 | 待系统整理 |
+| [08 — Learning Log](08_Learning-Log/README.md) | 按日期保存学习过程 | 每日学习内容、问题、源码阅读、实验与修正 | 持续记录 |
 
-后续可继续加入：FLA、FlashAttention、NSA、vLLM、SGLang 等。
+## 内容组织原则
 
-## 每个项目的统一学习框架
+- **知识手册**回答“这个技术是什么、为什么这样设计、怎样实现、怎样验证”。
+- **日期记录**保存学习过程和问题演变，不替代整理后的知识手册。
+- 同一技术可以在不同专题中从不同角度出现：例如 TMA 的硬件机制放在 04，TMA 在 FlashMLA 中的具体使用放在 05。
+- 区分已由源码/论文/官方文档确认的事实、解释性示例、个人理解和待验证假设。
+- 性能结论必须注明硬件、软件版本、输入形状、数据类型、精度和计时边界。
+- 不把计划中的实验写成已经完成的结果，也不把项目作者的成果写成个人创新。
+- 不存放原始课件作为知识主体；只保留必要的技术出处和链接，正文由自己的理解重新组织。
 
-项目内容逐步按以下层次建立，不要求一开始就填满所有文档：
+## 与 AI-Infra-Knowledge-Base 的关系
 
-1. **Background & Motivation**：历史背景、研究问题、相关工作。
-2. **Paper & Algorithm**：论文阅读、数学原理、核心公式与复杂度。
-3. **Architecture**：整体架构、模块关系、数据流。
-4. **Source Code**：源码目录、关键类、函数调用和张量形状。
-5. **Operators & Kernels**：算子拆分、Kernel 实现、数据布局和并行执行。
-6. **Hardware & Optimization**：GPU 架构、内存、编译器、性能优化与硬件适配。
-7. **Benchmark & Experiments**：正确性、数值误差、性能基线和实验结果。
-8. **Research Ideas**：未解决问题、研究假设、实验设计和潜在创新。
+本仓库以具体模型、算子和工程实现为中心；通用优化理论放在 [AI-Infra-Knowledge-Base](https://github.com/fanwenyue12345/AI-Infra-Knowledge-Base)。
 
-## 记录原则
+例如，某个 FlashMLA Kernel 的 TMA 使用方式放在本仓库；TMA 的通用硬件机制、内存优化原则和性能模型放在通用优化知识库，并通过链接互相引用。
 
-- 区分论文/官方源码可以确认的事实、个人理解和待验证假设。
-- 公式说明符号、推导、张量维度及适用条件。
-- 不把项目作者的成果写成个人创新。
-- 不把计划中的实验写成已经完成的结果。
-- 性能结论必须注明硬件、软件环境、输入规模、精度和计时边界。
-- 尽可能保留原始论文、代码和官方文档链接。
+## 推荐阅读路径
 
-## 与通用优化知识库的关系
+GPU 基础与执行模型 → Triton 编程模型 → 并行算法与跨 Block 通信 → 算子实现 → Attention/MLA 案例 → Benchmark 与性能归因 → 异构运行时适配。
 
-本仓库记录具体项目；通用优化理论放在另一个仓库：
-
-[AI-Infra-Knowledge-Base](https://github.com/fanwenyue12345/AI-Infra-Knowledge-Base)
-
-例如，ReWY 的具体推导和项目实现放在本仓库；伴随方法、计算图优化、Kernel 优化等通用理论仍归入 AI-Infra-Knowledge-Base。
-
-**研究主线：** Background → Mathematics → Architecture → Source Code → Operator/Kernel → Hardware → Benchmark → Research
+第三方项目和具体算法可以按实际研究需要交叉阅读，不要求严格线性完成。
