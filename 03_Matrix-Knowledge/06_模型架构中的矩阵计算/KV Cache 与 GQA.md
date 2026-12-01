@@ -10,8 +10,16 @@
 
 ## 2. 数学原理
 
-$$K_{1:t}=\begin{bmatrix}k_1^T\\ \vdots\\ k_t^T\end{bmatrix},\qquad
-V_{1:t}=\begin{bmatrix}v_1^T\\ \vdots\\ v_t^T\end{bmatrix}$$
+$$K_{1:t}=\begin{bmatrix}
+k_1^T\\
+\vdots\\
+k_t^T
+\end{bmatrix},\qquad
+V_{1:t}=\begin{bmatrix}
+v_1^T\\
+\vdots\\
+v_t^T
+\end{bmatrix}$$
 
 当前输出：
 
