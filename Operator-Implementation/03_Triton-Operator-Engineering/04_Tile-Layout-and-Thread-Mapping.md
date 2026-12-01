@@ -6,11 +6,13 @@ Triton 代码通常以 Tensor 和 Tile 为单位表达计算，但 GPU 最终由
 
 可以把映射关系写成：
 
-\[
+
+$$
 \text{Tensor index}
 \longrightarrow
 (\text{CTA},\text{Warp},\text{Lane},\text{Register}).
-\]
+$$
+
 
 数据怎样分配，会影响 Global Memory 访存是否合并、线程之间是否需要通信、寄存器使用量和最终性能。因此，理解 Tile 之后，还需要理解 Layout。
 
@@ -33,10 +35,12 @@ Tile 是逻辑数据块。Triton 以 Program 为单位描述一份 Tile 计算�
 
 例如，长度为 8 的向量，设每个 Program 处理 4 个元素：
 
-\[
+
+$$
 P=\left\lceil\frac{N}{BLOCK}\right\rceil
 =\left\lceil\frac{8}{4}\right\rceil=2.
-\]
+$$
+
 
 - Program 0 处理下标 0–3。
 - Program 1 处理下标 4–7。
@@ -56,9 +60,11 @@ offsets = pid * BLOCK + tl.arange(0, BLOCK)
 
 先看一个简单的均匀分配示例：一个 CTA 有 4 个 Warp，每个 Warp 32 个 Thread，因此共有：
 
-\[
+
+$$
 4\times32=128
-\]
+$$
+
 
 个 Thread。
 
@@ -110,21 +116,27 @@ gl.BlockedLayout(
 - 每个 CTA 有 (2\times2=4) 个 Warp。
 - 一个基础 Block 覆盖的逻辑形状为：
 
-\[
+
+$$
 [2,4]\times[16,2]\times[2,2]=[64,16].
-\]
+$$
+
 
 因此基础 Block 包含：
 
-\[
+
+$$
 64\times16=1024
-\]
+$$
+
 
 个逻辑元素，也等于：
 
-\[
+
+$$
 8\times32\times4=1024.
-\]
+$$
+
 
 这说明 Layout 分别描述 Thread 内部、Warp 内部和 CTA 内部的数据分布。若 Tensor 形状大于基础 Block，编译器还需要按 Layout 继续平铺；若 Tensor 较小，也可能出现广播或重复分布，不能把上述乘积永远当成 Tensor 的实际元素总数。
 
@@ -140,9 +152,11 @@ gl.BlockedLayout(
 
 二维矩阵索引常常需要分别构造一维行索引和列索引，再广播组合成二维偏移：
 
-\[
+
+$$
 offset=i\cdot stride_0+j\cdot stride_1.
-\]
+$$
+
 
 Gluon 的 `SliceLayout` 从一个父 Layout 中去掉指定维度，得到低一维的布局。例如：
 
@@ -219,7 +233,8 @@ Kernel 性能
 
 最重要的关系是：
 
-\[
+
+$$
 Layout
 \rightarrow
 数据分布
@@ -227,7 +242,8 @@ Layout
 访存与通信
 \rightarrow
 性能.
-\]
+$$
+
 
 Layout 不是单纯的格式标签，而是连接逻辑 Tensor 与 GPU 并行执行方式的映射描述。
 
