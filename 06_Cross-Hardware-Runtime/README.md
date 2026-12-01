@@ -1,17 +1,23 @@
 # Cross-Hardware Runtime
 
-本专题研究同一套算子逻辑如何接入不同硬件，以及运行时如何屏蔽设备差异。重点是接口边界、参数 ABI、编译产物加载和执行调度，而不是假设不同设备可以直接复用同一份二进制。
+本目录是算子开发主线中的**工程接入与硬件适配参考区**。当一个 Kernel 已经能够表达并执行，需要接入 C++ Runtime、框架或其他硬件时，再深入这里。
 
-## 内容范围
+## 主要内容
 
-1. **Runtime 分层**：调用方、C++ Runtime、Compiler、Backend、Driver、Device、Stream。
-2. **Backend 抽象**：统一接口、Policy-Based Design、模板与 Concept。
-3. **编译和缓存**：JIT/AOT、Kernel Cache、编译特化和元数据。
-4. **参数 ABI**：指针数组、连续参数 Buffer、类型宽度、对齐和 constexpr。
-5. **硬件适配**：CUDA、Ascend、MUSA 及其他后端的运行时差异。
-6. **Python/C++ 边界**：CPython 扩展、签名提取、元数据传递。
+- Runtime 分层：调用方、C++ Runtime、Compiler、Backend、Driver、Device、Stream。
+- Backend 抽象：统一接口、Policy-Based Design、模板与 Concept。
+- 编译和缓存：JIT/AOT、Kernel Cache、编译特化和元数据。
+- 参数 ABI：指针数组、连续参数 Buffer、类型宽度、对齐和 constexpr。
+- 硬件适配：CUDA、Ascend、MUSA 及其他后端的运行时差异。
+- Python/C++ 边界：CPython 扩展、签名提取、元数据传递。
 
-## 计划文档
+## 当前已讨论的内容
+
+已初步分析 C++ Runtime 的职责、Compiler 与 Driver 的边界、Backend Policy、Python 编译阶段生成参数布局元数据，以及 CUDA 与昇腾 Kernel 参数传递接口的差异。
+
+这些内容来自一个具体的多后端 Runtime 设计案例。参数格式、对齐规则、同步语义和二进制格式都必须按实际后端 ABI 核实，不能推广成所有设备的统一规则。
+
+## 后续逐步补充
 
 - Runtime、Compiler、Backend 与 Driver 的边界
 - C++ Policy-Based Backend 设计
@@ -19,11 +25,4 @@
 - Python 编译阶段与 C++ 启动阶段的协作
 - 多硬件适配中的可移植性边界
 
-## 记录原则
-
-不同厂商 Runtime 的参数格式、同步语义、内存模型和二进制格式必须按官方接口分别确认。不要将 CUDA 的接口规则直接推广到其他设备。
-
-## 关联专题
-
-- [Triton 算子工程](../03_Triton-Operator-Engineering/README.md)
-- [GPU 架构与性能](../04_GPU-Architecture-and-Performance/README.md)
+**关联：** [Triton 算子开发](../03_Triton-Operator-Engineering/README.md) · [GPU 架构与性能](../04_GPU-Architecture-and-Performance/README.md)
