@@ -25,7 +25,7 @@ $$r_0=b-Ax_0$$
 $$
 \mathcal K_k(A,r_0)
 =
-\operatorname{span}
+\mathrm{span}
 \{r_0,Ar_0,A^2r_0,\ldots,A^{k-1}r_0\}
 $$
 
