@@ -70,7 +70,10 @@ $$p_{k+1}=r_{k+1}+\beta_kp_k$$
 
 取 A=I、b=[2,−1]ᵀ、x₀=[0,0]ᵀ。则：
 
-$$r_0=b-Ax_0=\begin{bmatrix}2\\-1\end{bmatrix},\qquad p_0=r_0$$
+$$r_0=b-Ax_0=\begin{bmatrix}
+2\\
+-1
+\end{bmatrix},\qquad p_0=r_0$$
 
 步长：
 
@@ -78,7 +81,10 @@ $$\alpha_0=\frac{r_0^Tr_0}{p_0^Tp_0}=1$$
 
 更新：
 
-$$x_1=x_0+p_0=\begin{bmatrix}2\\-1\end{bmatrix}$$
+$$x_1=x_0+p_0=\begin{bmatrix}
+2\\
+-1
+\end{bmatrix}$$
 
 于是 r₁=b−Ax₁=0，得到精确解。一步收敛是因为 A=I，一般系统不一定如此。
 
