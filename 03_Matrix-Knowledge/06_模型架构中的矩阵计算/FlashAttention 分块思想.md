@@ -6,7 +6,7 @@
 
 标准 Attention：
 
-$$O=\operatorname{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+$$O=\mathrm{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 
 朴素实现会物化分数矩阵和概率矩阵。长度 S 时矩阵有 S² 个元素，写入 HBM 再读回会产生大量数据流量。
 
