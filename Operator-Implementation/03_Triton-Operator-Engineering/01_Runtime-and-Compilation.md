@@ -20,9 +20,9 @@ def scale_kernel(x_ptr, y_ptr, n, factor, BLOCK: tl.constexpr):
 
 令输入为 [1, 2, 3, 4, 5, 6]，factor=3，BLOCK=4。启动规模为：
 
-\[
+$$
 grid=\left\lceil\frac{6}{4}\right\rceil=2.
-\]
+$$
 
 第一个 Program 处理下标 0–3；第二个 Program 的候选下标为 4–7。最后两个位置越过长度边界，由 mask 屏蔽。输出为 [3, 6, 9, 12, 15, 18]。
 
