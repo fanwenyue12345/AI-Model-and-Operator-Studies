@@ -16,15 +16,19 @@ Inclusive Scan 的最后一项就是 Reduce 的结果。若这些数字代表每
 
 把输入分成多个 Tile，每个 CTA 独立计算一个局部和：
 
-\[
+
+$$
 s_p=\sum_{i\in tile_p}x_i.
-\]
+$$
+
 
 最终结果为：
 
-\[
+
+$$
 S=\sum_{p=0}^{P-1}s_p.
-\]
+$$
+
 
 常见实现有三类：
 
@@ -71,10 +75,12 @@ Radix Sort 不直接比较两个数，而是每轮提取整数的一组二进制
 
 以最低位为例，偶数的最低位为 0，奇数为 1。稳定地把 0 放在前面、1 放在后面，需要知道每个元素的目标位置。这个位置由三部分组成：
 
-\[
+
+$$
 position = global\_bin\_offset
 + preceding\_same\_bin\_count.
-\]
+$$
+
 
 - global_bin_offset：所有更小 digit 的元素总数；
 - preceding_same_bin_count：当前元素之前、与它属于同一 bin 的元素数量。
@@ -83,7 +89,7 @@ position = global\_bin\_offset
 
 ### 从 1-bit 到 k-bit
 
-每轮处理 k 个 bit 时，有 \(2^k\) 个 bin。对 32-bit 整数，理论上需要约 \(\lceil32/k\rceil\) 轮。增大 k 可以减少轮数，但 Histogram 和每轮 Prefix/Scatter 的工作量及临时存储会增加，因此 k 需要权衡。
+每轮处理 k 个 bit 时，有 $2^k$ 个 bin。对 32-bit 整数，理论上需要约 $\lceil32/k\rceil$ 轮。增大 k 可以减少轮数，但 Histogram 和每轮 Prefix/Scatter 的工作量及临时存储会增加，因此 k 需要权衡。
 
 OneSweep Radix Sort 的关键思路是尽早准备各轮可复用的全局 Histogram / Bin Offset，并在每轮中并行计算 bin 内偏移，减少重复的全局工作和数据搬运。它仍然依赖稳定的 bin 内位置计算。
 
@@ -91,15 +97,19 @@ OneSweep Radix Sort 的关键思路是尽早准备各轮可复用的全局 Histo
 
 若三条请求分别被拆成 [2, 1, 3] 个 Split，其起始编号为：
 
-\[
+
+$$
 [0,2,3],
-\]
+$$
+
 
 边界数组再附上总数 6：
 
-\[
+
+$$
 [0,2,3,6].
-\]
+$$
+
 
 按半开区间解释，第三条请求占用 [3,6)，即 Split 编号 3、4、5。
 
