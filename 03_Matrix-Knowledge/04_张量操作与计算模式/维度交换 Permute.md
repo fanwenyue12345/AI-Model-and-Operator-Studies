@@ -2,6 +2,9 @@
 
 > **本篇学习目标：** 理解张量轴的含义、permute 的索引映射、shape 与 stride 的变化，以及何时需要实际搬运数据。
 
+
+![维度交换 Permute示意图](../assets/permute-axes.svg)
+
 ---
 
 ## 1. 什么是张量轴？
