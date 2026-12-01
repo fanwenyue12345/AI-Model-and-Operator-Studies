@@ -1,27 +1,132 @@
-# Triton 算子工程
+# Triton 算子开发：从计算问题到可运行 Kernel
 
-这个专题从一个具体问题开始：**数学计算怎样变成 GPU 上可执行、可验证、可优化的 Kernel？**
+本专题的主线不是按资料来源或技术名词分类，而是按照**真正开发一个算子时会经历的过程**组织：
 
-内容不是课件逐页转录，而是把运行时、编程模型和并行算法重新组织成可以独立阅读的技术笔记。每篇先解释问题，再给出数学关系、执行过程、代码例子和适用边界。
+```text
+明确计算任务
+   ↓
+理解 GPU 如何执行并行任务
+   ↓
+用 Triton 描述数据和计算
+   ↓
+组织跨线程 / 跨 CTA 的算法
+   ↓
+编译、加载并启动 Kernel
+   ↓
+验证正确性与数值精度
+   ↓
+Profiling，定位瓶颈并优化
+   ↓
+将实现接入实际框架或不同硬件
+```
 
-| 阅读顺序 | 内容 | 读完要能回答 |
-|---|---|---|
-| [1. C++ 怎样启动一个 Triton 算子？](01_Runtime-and-Compilation.md) | Runtime、Compiler、Backend、Driver、参数布局 | 编译和启动分别由谁负责？换硬件时哪些接口会变？ |
-| [2. 写一个两阶段向量点积](02_Tile-and-Dot-Product.md) | Tile、Grid、mask、块内归约、跨块合并 | 为什么多个 CTA 不能随意写同一个输出？ |
-| [3. 从 Reduce 到 Scan，再到稳定排序](03_Reduce-Scan-and-Sort.md) | Reduce、Prefix Scan、Radix Sort、Decoupled Lookback | 为什么排序需要前缀和？块间依赖怎样处理？ |
+这是一条学习和开发主线，不代表每个项目都严格按此顺序实现。实际开发中常常需要在算法、布局、编译和性能分析之间反复迭代。
 
-## 代码实验
+## 1. 先明确算子要计算什么
 
-[examples/dot_product.py](examples/dot_product.py) 是一个两阶段 FP32 向量点积示例。它面向安装了 PyTorch、Triton 和 NVIDIA GPU 的环境；当前只做了代码语法和 CPU 手算核对，没有声称已在 GPU 上实测。
+开始写 Kernel 前，先明确：
+- 数学定义、输入输出和张量形状；
+- dtype、stride、layout、边界条件；
+- 数值精度要求和参考实现；
+- 输入规模范围，以及是否有变长、稀疏或不规则数据。
 
-## 记录边界
+本专题已经用向量点积说明：先明确
+[
+d=\sum_i x_i y_i
+]
+再讨论如何拆分计算，而不是一开始就调 Block Size。
 
-- 区分课件/源码中明确给出的事实、为解释而构造的教学例子，以及尚待验证的推断。
-- 不把某个后端的接口细节推广为所有硬件的共同规则。
-- 性能结论必须注明硬件、软件版本、输入形状、数据类型和计时边界。
-- 通用 GPU 理论放在 [AI-Infra-Knowledge-Base](https://github.com/fanwenyue12345/AI-Infra-Knowledge-Base)，本专题保留具体算法和工程实现。
+## 2. 理解 GPU 如何执行任务
 
-## 学习来源
+需要逐步掌握：
+- Grid、CTA/Block、SM、Warp、Thread 的关系；
+- 一个 Kernel 的 CTA 如何分配到 SM；
+- Warp 如何被调度，什么是可发射 Warp；
+- Register、Shared Memory、L1/L2 Cache、Global Memory/HBM 的分工；
+- 数据搬运、计算、同步为何会产生等待。
 
-- 澎峰科技，陈浩、张宾：《C++ Runtime 多后端与 Triton 算子开发》。
-- 北京智源人工智能研究院，陈飞宇：《Reduce、Scan 和 Sort 算子的 Triton 实现 & Block 间通信》，2025-08-17。
+**当前状态：** 已初步讨论 CTA、Warp、SM、Waves Per SM、Tail Effect、Warp Scheduler 和内存层级；Triton Layout 与真实线程映射尚未系统展开。
+
+## 3. 用 Triton 描述计算与数据布局
+
+需要掌握：
+- `@triton.jit`、Kernel Function、Device Function、Builtin；
+- `tl.program_id`、`tl.arange`、`tl.load`、`tl.store`、mask；
+- Tile、Grid、BLOCK_SIZE；
+- Tensor Layout、每线程元素分配、Threads Per Warp、Warps Per CTA；
+- Warp 内归约、跨 Warp 数据交换。
+
+**当前状态：** 已通过向量点积示例介绍 Tile、Grid、mask 和 `tl.sum`；Layout、线程映射、Blocked/Slice Layout 等尚待深入。这是下一阶段优先学习内容。
+
+## 4. 设计并行算法与跨 CTA 协作
+
+一个算子常常不止是逐元素计算。需要理解：
+- Pointwise：逐元素计算；
+- Reduce：多个元素合并为少量结果；
+- Scan：计算前缀累计结果；
+- Sort：利用 Histogram、Prefix Sum 和 Scatter 排序；
+- 多 CTA 如何写入局部结果并合并；
+- Atomic、Global Counter、Acquire/Release、Memory Ordering；
+- Chained Scan 与 Decoupled Lookback 的跨 CTA 依赖。
+
+**当前状态：** 已建立 Reduce、Scan、Radix Sort 的概念关系；已讨论 Two-Kernel Reduce、Atomic、Global Counter、Scan-then-Propagate、Reduce-then-Scan、Chained Scan 和 Decoupled Lookback。具体 Triton 实现和同步正确性还需要逐项验证。
+
+## 5. 编译、运行和接入框架
+
+理解 Kernel 从代码到设备执行的完整路径：
+- JIT、constexpr、编译特化和缓存；
+- Triton IR、Lowering、PTX/SASS 等编译产物；
+- Compiler、Backend、Driver、Device、Stream；
+- 参数签名、参数 ABI 和 Kernel Launch；
+- PyTorch Dispatcher、ATen、Structured Kernel、Meta Function；
+- C++ Runtime、CPython 扩展和多后端适配。
+
+**当前状态：** 已讨论 PyTorch Dispatcher/Meta、`torchgen/gen.py` 静态分发辅助函数、Triton JIT 运行调用栈、NVIDIA Driver C 扩展、C++ Runtime 多后端及昇腾参数布局。部分源码细节需要固定版本后继续核实。
+
+## 6. 验证、测量和优化
+
+算子不能只“运行成功”，还要证明正确并解释性能：
+- 参考实现与边界条件测试；
+- dtype、精度、误差和数值稳定性；
+- Warmup、同步、CPU 计时、CUDA Event、CUDA Graph；
+- Nsight Systems 与 Nsight Compute；
+- 指令数量、Occupancy、Waves、Warp Stall、Cache、Memory/Compute Throughput；
+- Tiling、寄存器、Shared Memory、Bank Conflict、TMA、Pipeline、Warp Specialization；
+- 从性能现象提出假设，再通过代码、PTX/SASS 和实验验证原因。
+
+**当前状态：** 已讨论计时方法、Waves Per SM、Tail Effect、Executed Warp-Level Instructions、Warp Cycles Per Instruction、Stall Math Pipe Throttle；已分析 LayerNorm 和 FlashMLA 性能案例。还没有形成可复现的系统 Benchmark 流程。
+
+## 7. 用真实算子串联全部知识
+
+最终通过具体算子检验前面的知识是否真正掌握：
+- 向量加法、向量点积；
+- Reduce、Scan、Sort；
+- LayerNorm；
+- Matmul；
+- Attention / MLA / FlashMLA；
+- 不同硬件上的算子适配。
+
+每个案例都沿用同一条开发思路：计算定义 → 数据布局 → 并行划分 → Kernel 实现 → 编译运行 → 正确性验证 → 性能分析 → 优化迭代。
+
+## 当前已经形成的笔记
+
+| 笔记 | 内容 |
+|---|---|
+| [C++ 怎样启动一个 Triton 算子？](01_Runtime-and-Compilation.md) | Runtime、Compiler、Backend、Driver、参数布局 |
+| [写一个两阶段向量点积](02_Tile-and-Dot-Product.md) | Tile、Grid、mask、局部归约与跨 CTA 合并 |
+| [从 Reduce 到 Scan，再到稳定排序](03_Reduce-Scan-and-Sort.md) | 并行算法、前缀和与排序 |
+
+代码示例：[examples/dot_product.py](examples/dot_product.py)。该示例目前未标记为 GPU 实测结果。
+
+## 后续学习顺序
+
+下一步优先补齐 **GPU 执行模型与 Triton Layout**，尤其是一个 Tile 中的数据怎样分配给线程和 Warp。随后用小型算子练习 Pointwise、Reduce、Scan，再进入更复杂的 Matmul 和 Attention Kernel。
+
+通用 GPU 原理可参考 [GPU Architecture & Performance](../04_GPU-Architecture-and-Performance/README.md)；Attention 的具体实现可参考 [FlashMLA & Attention Kernels](../05_FlashMLA-and-Attention-Kernels/README.md)；运行时跨硬件适配可参考 [Cross-Hardware Runtime](../06_Cross-Hardware-Runtime/README.md)；测试规范可参考 [Benchmark & Experiments](../07_Benchmark-and-Experiments/README.md)。
+
+## 记录原则
+
+- 先把已经学到的内容写清楚，没学到的只列为待学习，不提前填充结论。
+- 解释性例子、源码确认的事实和未验证假设必须区分。
+- 性能数据必须注明硬件、软件版本、输入形状、dtype 和计时边界。
+- 本专题沉淀算子开发知识；按日期的连续学习过程放在 [Learning Log](../08_Learning-Log/README.md)。
