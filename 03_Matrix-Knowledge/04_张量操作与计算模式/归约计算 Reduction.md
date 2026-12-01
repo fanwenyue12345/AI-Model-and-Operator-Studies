@@ -27,7 +27,10 @@ $$z_j=\sum_{i=0}^{m-1}A_{ij}$$
 
 ## 3. 数值计算例子
 
-$$A=\begin{bmatrix}1&2&3\\4&5&6\end{bmatrix}$$
+$$A=\begin{bmatrix}
+1&2&3\\
+4&5&6
+\end{bmatrix}$$
 
 每行求和：
 
