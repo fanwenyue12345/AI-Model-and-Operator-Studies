@@ -24,16 +24,28 @@ $$A=LL^T$$
 
 设：
 
-$$A=\begin{bmatrix}4&2\\2&3\end{bmatrix},
-\quad L=\begin{bmatrix}l_{11}&0\\l_{21}&l_{22}\end{bmatrix}$$
+$$A=\begin{bmatrix}
+4&2\\
+2&3
+\end{bmatrix},
+\quad L=\begin{bmatrix}
+l_{11}&0\\
+l_{21}&l_{22}
+\end{bmatrix}$$
 
 展开 LLᵀ：
 
-$$LL^T=\begin{bmatrix}l_{11}^2&l_{11}l_{21}\\l_{11}l_{21}&l_{21}^2+l_{22}^2\end{bmatrix}$$
+$$LL^T=\begin{bmatrix}
+l_{11}^2&l_{11}l_{21}\\
+l_{11}l_{21}&l_{21}^2+l_{22}^2
+\end{bmatrix}$$
 
 比较元素得到 l₁₁=2、l₂₁=1、l₂₂=√2。因此：
 
-$$L=\begin{bmatrix}2&0\\1&\sqrt2\end{bmatrix}$$
+$$L=\begin{bmatrix}
+2&0\\
+1&\sqrt2
+\end{bmatrix}$$
 
 ---
 
