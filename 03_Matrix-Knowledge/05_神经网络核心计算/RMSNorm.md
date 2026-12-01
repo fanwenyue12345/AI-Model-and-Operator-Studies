@@ -16,11 +16,11 @@ RMSNorm 根据特征向量的均方根缩放各分量，不先减去均值。
 
 对长度 H 的向量 x：
 
-$$\operatorname{RMS}(x)=\sqrt{\frac1H\sum_{i=1}^{H}x_i^2+\epsilon}$$
+$$\mathrm{RMS}(x)=\sqrt{\frac1H\sum_{i=1}^{H}x_i^2+\epsilon}$$
 
 RMSNorm 输出：
 
-$$y_i=\gamma_i\frac{x_i}{\operatorname{RMS}(x)}$$
+$$y_i=\gamma_i\frac{x_i}{\mathrm{RMS}(x)}$$
 
 γᵢ 为可学习缩放参数，ε 用于数值稳定。标准 RMSNorm 不做均值中心化，通常也不包含 LayerNorm 中的 β 平移参数；模型实现可能有变体。
 
@@ -41,7 +41,7 @@ $$\frac{3^2+4^2}{2}=12.5$$
 
 忽略 ε：
 
-$$\operatorname{RMS}(x)=\sqrt{12.5}\approx3.536$$
+$$\mathrm{RMS}(x)=\sqrt{12.5}\approx3.536$$
 
 令 γ=1：
 
