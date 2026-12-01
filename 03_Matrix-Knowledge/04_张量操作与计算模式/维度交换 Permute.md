@@ -50,7 +50,7 @@ $$(2,3,4)$$
 
 执行 permute(1,0,2)：
 
-$$Y=X.\operatorname{permute}(1,0,2)$$
+$$Y=X.\mathrm{permute}(1,0,2)$$
 
 得到 shape：
 
