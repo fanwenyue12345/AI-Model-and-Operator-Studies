@@ -10,7 +10,7 @@
 |---|---|---|
 | [01 — ReWY](01_ReWY/README.md) | 模型与算法研究 | Delta-Rule Attention、反向敏感度、伴随方法、源码与实现 |
 | [02 — HiLS-Attention](02_HiLS-Attention/学习记录.md) | Attention 模型研究 | 分层稀疏注意力、Chunk 检索、模型源码与 GPU Kernel |
-| [03 — Triton 算子开发](算子的实现/03_Triton-Operator-Engineering/README.md) | 核心学习主线 | 从计算定义、GPU 执行模型、Triton 编程、并行算法，到编译运行、验证和性能优化 |
+| [03 — Triton 算子开发](Operator-Implementation/03_Triton-Operator-Engineering/README.md) | 核心学习主线 | 从计算定义、GPU 执行模型、Triton 编程、并行算法，到编译运行、验证和性能优化 |
 
 ## 二、算子开发的学习主线
 
@@ -36,7 +36,7 @@ Profiling，定位瓶颈并优化
 在真实算子中反复验证
 ```
 
-主线的详细内容、当前学习进度和下一步安排见 [03 — Triton 算子开发](算子的实现/03_Triton-Operator-Engineering/README.md)。
+主线的详细内容、当前学习进度和下一步安排见 [03 — Triton 算子开发](Operator-Implementation/03_Triton-Operator-Engineering/README.md)。
 
 ## 三、辅助知识与案例入口
 
@@ -44,11 +44,10 @@ Profiling，定位瓶颈并优化
 
 | 目录 | 用途 |
 |---|---|
-| [04 — GPU Architecture & Performance](算子的实现/04_GPU-Architecture-and-Performance/README.md) | 查找 SM、Warp、内存层级、Occupancy、Stall、NCU 等硬件与性能知识 |
-| [05 — FlashMLA & Attention Kernels](算子的实现/05_FlashMLA-and-Attention-Kernels/README.md) | 查找 MLA、KV Cache、Split-KV、Online Softmax、TMA 等真实 Attention Kernel 案例 |
-| [06 — Cross-Hardware Runtime](算子的实现/06_Cross-Hardware-Runtime/README.md) | 查找 C++ Runtime、Backend、Driver、参数 ABI 和异构硬件适配 |
-| [07 — Benchmark & Experiments](算子的实现/07_Benchmark-and-Experiments/README.md) | 查找正确性、精度、计时方法、Profiler 和实验记录规范 |
-| [08 — Learning Log](算子的实现/08-Learning-Log/README.md) | 按日期连续保存学习过程 |
+| [04 — GPU Architecture & Performance](Operator-Implementation/04_GPU-Architecture-and-Performance/README.md) | 查找 SM、Warp、内存层级、Occupancy、Stall、NCU 等硬件与性能知识 |
+| [05 — FlashMLA & Attention Kernels](Operator-Implementation/05_FlashMLA-and-Attention-Kernels/README.md) | 查找 MLA、KV Cache、Split-KV、Online Softmax、TMA 等真实 Attention Kernel 案例 |
+| [06 — Cross-Hardware Runtime](Operator-Implementation/06_Cross-Hardware-Runtime/README.md) | 查找 C++ Runtime、Backend、Driver、参数 ABI 和异构硬件适配 |
+| [07 — Benchmark & Experiments](Operator-Implementation/07_Benchmark-and-Experiments/README.md) | 查找正确性、精度、计时方法、Profiler 和实验记录规范 |
 
 这些目录的内容会随着实际学习逐步补充。尚未研究的部分保留为空缺或待学习状态，不提前编写成已掌握的结论。
 
