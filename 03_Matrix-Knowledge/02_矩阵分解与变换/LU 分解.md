@@ -24,7 +24,10 @@ P 为置换矩阵。
 
 原矩阵为：
 
-$$A=\begin{bmatrix}2&1\\4&3\end{bmatrix}$$
+$$A=\begin{bmatrix}
+2&1\\
+4&3
+\end{bmatrix}$$
 
 第二行减去第一行的 2 倍：
 
@@ -51,20 +54,35 @@ $$
 
 所以：
 
-$$U=\begin{bmatrix}2&1\\0&1\end{bmatrix}$$
+$$U=\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}$$
 
 消元乘数为 2，记录在 L 的左下角：
 
-$$L=\begin{bmatrix}1&0\\2&1\end{bmatrix}$$
+$$L=\begin{bmatrix}
+1&0\\
+2&1
+\end{bmatrix}$$
 
 验证：
 
 $$
 LU=
-\begin{bmatrix}1&0\\2&1\end{bmatrix}
-\begin{bmatrix}2&1\\0&1\end{bmatrix}
+\begin{bmatrix}
+1&0\\
+2&1
+\end{bmatrix}
+\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}
 =
-\begin{bmatrix}2&1\\4&3\end{bmatrix}=A
+\begin{bmatrix}
+2&1\\
+4&3
+\end{bmatrix}=A
 $$
 
 ## 4. 为什么需要置换矩阵？
@@ -91,11 +109,17 @@ $$Ux=y$$
 
 取：
 
-$$b=\begin{bmatrix}3\\7\end{bmatrix}$$
+$$b=\begin{bmatrix}
+3\\
+7
+\end{bmatrix}$$
 
 解 Ly=b，得到 y₁=3、y₂=1。再解 Ux=y，得到 x₂=1、x₁=1。因此：
 
-$$x=\begin{bmatrix}1\\1\end{bmatrix}$$
+$$x=\begin{bmatrix}
+1\\
+1
+\end{bmatrix}$$
 
 代回 Ax=b，得到 [3,7]ᵀ，验证成立。
 
