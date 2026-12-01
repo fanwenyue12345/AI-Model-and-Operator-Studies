@@ -56,7 +56,7 @@ $$
 
 二维张量若起始偏移为 offset，行 stride 为 s₀、列 stride 为 s₁，则元素 (i,j) 的存储位置为：
 
-$$\operatorname{address}(i,j)=offset+i\,s_0+j\,s_1$$
+$$\mathrm{address}(i,j)=offset+i\,s_0+j\,s_1$$
 
 连续行优先矩阵的 stride 通常为 (列数,1)。例如 shape=(2,3)、stride=(3,1)，索引 (1,2) 对应偏移 5。
 
