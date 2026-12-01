@@ -36,7 +36,10 @@ $$Ly=Pb$$
 
 原矩阵：
 
-$$A=\begin{bmatrix}2&1\\4&3\end{bmatrix}$$
+$$A=\begin{bmatrix}
+2&1\\
+4&3
+\end{bmatrix}$$
 
 第二行减去第一行的 2 倍：
 
@@ -45,29 +48,53 @@ $$R_2\leftarrow R_2-2R_1$$
 逐元素展开：
 
 $$
-\begin{bmatrix}2&1\\4&3\end{bmatrix}
+\begin{bmatrix}
+2&1\\
+4&3
+\end{bmatrix}
 \longrightarrow
-\begin{bmatrix}2&1\\4-2\times2&3-2\times1\end{bmatrix}
+\begin{bmatrix}
+2&1\\
+4-2\times2&3-2\times1
+\end{bmatrix}
 =
-\begin{bmatrix}2&1\\0&1\end{bmatrix}
+\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}
 $$
 
 所以：
 
-$$U=\begin{bmatrix}2&1\\0&1\end{bmatrix}$$
+$$U=\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}$$
 
 消元乘数为 2，记录在 L 的左下角：
 
-$$L=\begin{bmatrix}1&0\\2&1\end{bmatrix}$$
+$$L=\begin{bmatrix}
+1&0\\
+2&1
+\end{bmatrix}$$
 
 验证：
 
 $$
 LU=
-\begin{bmatrix}1&0\\2&1\end{bmatrix}
-\begin{bmatrix}2&1\\0&1\end{bmatrix}
+\begin{bmatrix}
+1&0\\
+2&1
+\end{bmatrix}
+\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}
 =
-\begin{bmatrix}2&1\\4&3\end{bmatrix}=A
+\begin{bmatrix}
+2&1\\
+4&3
+\end{bmatrix}=A
 $$
 
 ---
@@ -76,7 +103,10 @@ $$
 
 取：
 
-$$b=\begin{bmatrix}3\\7\end{bmatrix}$$
+$$b=\begin{bmatrix}
+3\\
+7
+\end{bmatrix}$$
 
 先求解 Ly=b：
 
@@ -98,7 +128,10 @@ $$
 
 所以：
 
-$$x=\begin{bmatrix}1\\1\end{bmatrix}$$
+$$x=\begin{bmatrix}
+1\\
+1
+\end{bmatrix}$$
 
 代回 Ax=b，得到 [3,7]ᵀ，解正确。
 
@@ -108,7 +141,10 @@ $$x=\begin{bmatrix}1\\1\end{bmatrix}$$
 
 若消元时需要交换行，就不能简单写成 A=LU，而应写成 PA=LU。P 记录行交换。例如交换 2×2 矩阵的两行：
 
-$$P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$$
+$$P=\begin{bmatrix}
+0&1\\
+1&0
+\end{bmatrix}$$
 
 左乘 P 会交换矩阵的两行。实际 LU 算法通常采用部分主元选取，以改善数值稳定性。
 
