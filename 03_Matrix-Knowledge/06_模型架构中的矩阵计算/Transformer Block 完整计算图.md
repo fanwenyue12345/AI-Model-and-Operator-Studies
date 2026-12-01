@@ -12,9 +12,9 @@ Transformer Block 通常包含 Attention 子层和 MLP/FFN 子层。Pre-Norm 在
 
 输入 X：[B,S,H]。以 RMSNorm 为例：
 
-$$X_1=X+\operatorname{Attention}(\operatorname{RMSNorm}(X))$$
+$$X_1=X+\mathrm{Attention}(\mathrm{RMSNorm}(X))$$
 
-$$Y=X_1+\operatorname{MLP}(\operatorname{RMSNorm}(X_1))$$
+$$Y=X_1+\mathrm{MLP}(\mathrm{RMSNorm}(X_1))$$
 
 具体模型也可能使用 LayerNorm；Pre-Norm 和 Post-Norm 顺序不同。
 
@@ -22,7 +22,7 @@ $$Y=X_1+\operatorname{MLP}(\operatorname{RMSNorm}(X_1))$$
 
 $$Q=X_nW_Q,\qquad K=X_nW_K,\qquad V=X_nW_V$$
 
-$$O=\operatorname{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V$$
+$$O=\mathrm{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V$$
 
 $$A=OW_O,\qquad X_1=X+A$$
 
@@ -32,13 +32,13 @@ M 为 Mask。
 
 两层 MLP：
 
-$$H_m=\operatorname{GELU}(X_1W_1+b_1)$$
+$$H_m=\mathrm{GELU}(X_1W_1+b_1)$$
 
 $$M=H_mW_2+b_2$$
 
 门控 MLP（例如 SwiGLU）：
 
-$$M=(\operatorname{SiLU}(X_1W_g)\odot X_1W_u)W_d$$
+$$M=(\mathrm{SiLU}(X_1W_g)\odot X_1W_u)W_d$$
 
 ## 5. Shape 追踪
 
