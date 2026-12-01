@@ -4,11 +4,11 @@
 
 | 主题 | 内容 |
 |---|---|
-| [Reshape 与 View](Reshape 与 View.md) | 改变形状但保持元素总数 |
-| [维度交换 Permute](维度交换 Permute.md) | 重新排列张量轴 |
+| [Reshape 与 View](Reshape%20%E4%B8%8E%20View.md) | 改变形状但保持元素总数 |
+| [维度交换 Permute](%E7%BB%B4%E5%BA%A6%E4%BA%A4%E6%8D%A2%20Permute.md) | 重新排列张量轴 |
 | [张量拼接](张量拼接.md) | 沿指定维度连接张量 |
 | [广播机制](广播机制.md) | 按维度规则扩展参与运算的张量 |
-| [归约计算 Reduction](归约计算 Reduction.md) | 求和、最大值、平均值等聚合 |
+| [归约计算 Reduction](%E5%BD%92%E7%BA%A6%E8%AE%A1%E7%AE%97%20Reduction.md) | 求和、最大值、平均值等聚合 |
 | [索引与切片](索引与切片.md) | 按位置提取张量子集 |
 | [批量矩阵乘法](批量矩阵乘法.md) | 对一批矩阵执行矩阵乘法 |
-| [前缀扫描 Prefix Scan](前缀扫描 Prefix Scan.md) | 累积和等前缀结果 |
+| [前缀扫描 Prefix Scan](%E5%89%8D%E7%BC%80%E6%89%AB%E6%8F%8F%20Prefix%20Scan.md) | 累积和等前缀结果 |
