@@ -44,9 +44,48 @@ $$q_j=\frac{u_j}{\|u_j\|_2}$$
 
 ## 4. 数值例子
 
-取 a₁=[1,0]ᵀ、a₂=[1,1]ᵀ。先得 q₁=[1,0]ᵀ。a₂ 在 q₁ 上的投影系数为 1，因此 u₂=[0,1]ᵀ，q₂=[0,1]ᵀ。
+取两个列向量：
 
-$$Q=I,\qquad R=\begin{bmatrix}1&1\\0&1\end{bmatrix}$$
+$
+a_1=\begin{bmatrix}
+1\\
+0
+\end{bmatrix},
+\qquad
+a_2=\begin{bmatrix}
+1\\
+1
+\end{bmatrix}
+$
+
+先归一化得到：
+
+$
+q_1=\begin{bmatrix}
+1\\
+0
+\end{bmatrix}
+$
+
+a₂ 在 q₁ 上的投影系数为 1，因此：
+
+$
+u_2=a_2-q_1=
+\begin{bmatrix}
+0\\
+1
+\end{bmatrix},
+\qquad
+q_2=\begin{bmatrix}
+0\\
+1
+\end{bmatrix}
+$
+
+$$Q=I,\qquad R=\begin{bmatrix}
+1&1\\
+0&1
+\end{bmatrix}$$
 
 于是 QR=A。
 
